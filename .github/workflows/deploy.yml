@@ -23,7 +23,7 @@ jobs:
           node-version: 22
       - run: node scripts/check-events.mjs
       - name: Build site folder
-        run: mkdir -p _site && cp -r index.html app.js style.css data _site/
+        run: mkdir -p _site && cp -r index.html app.js match.mjs style.css data _site/
       - uses: actions/configure-pages@v5
         with:
           enablement: true

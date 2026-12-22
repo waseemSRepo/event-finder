@@ -6,7 +6,8 @@ Built at the Autonomous Engineering Hack Night, Tel Aviv, 2026-12-22.
 
 ## How it works
 
-- `index.html`, `app.js`, `style.css`: a static page. The user describes their problem; keyword matching against each event's topics, summary and audience claims picks up to five upcoming events. Below the score threshold, it shows none.
+- `index.html`, `app.js`, `style.css`: a static page. The user describes their problem; keyword matching against each event's topics, summary and audience claims picks up to five upcoming events. Below the score threshold, it shows none, followed by up to three near misses, labeled not recommended, with what each lacked.
+- `match.mjs`: the matching logic as pure functions, tested by `node --test` (`test/match.test.mjs`).
 - `data/events.json`: the saved events. One event per entry.
 - `scripts/check-events.mjs`: runs on every PR and before every deploy. Every claim about who attends must have a source URL and a checked date, or the audience must be `"unknown"`.
 

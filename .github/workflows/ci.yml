@@ -10,3 +10,4 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/check-events.mjs
+      - run: node --test
