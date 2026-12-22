@@ -62,5 +62,28 @@
         "checked": "2026-12-22"
       }
     ]
+  },
+  {
+    "id": "deep-tech-founders-happy-hour-2027-01-04",
+    "title": "Deep Tech Founders Happy Hour",
+    "url": "https://luma.com/gxwt5ev6",
+    "start": "2027-01-04T17:00:00+02:00",
+    "city": "Tel Aviv",
+    "summary": "Happy hour hosted by the deep tech VC funds Deep33 and 10D for founders from the Israeli deep tech ecosystem: food, drinks and networking with fellow entrepreneurs, 17:00-19:00 at 10D, Hagag North tower, HaArba'a St 28, 11th floor. Free, limited capacity, registration needs host approval.",
+    "topics": [
+      "founders",
+      "deep tech",
+      "networking",
+      "venture capital",
+      "startups",
+      "happy hour"
+    ],
+    "audience": [
+      {
+        "claim": "Founders only, from the Israeli deep tech ecosystem",
+        "source": "https://luma.com/gxwt5ev6",
+        "checked": "2026-12-22"
+      }
+    ]
   }
 ]
