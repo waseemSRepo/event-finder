@@ -53,3 +53,10 @@ document.getElementById("ask").addEventListener("submit", (ev) => {
     ? picks.map((r) => render(r.e, r.hits)).join("")
     : `<p class="none">No events qualify for this problem right now. That's on purpose: we'd rather show nothing than waste your evening.</p>`;
 });
+
+document.querySelectorAll(".example").forEach((b) =>
+  b.addEventListener("click", () => {
+    document.getElementById("problem").value = b.dataset.problem;
+    document.getElementById("ask").requestSubmit();
+  })
+);
