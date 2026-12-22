@@ -8,5 +8,17 @@
     "summary": "Second event in the GrownUP Founders series by LeumiTech and The Human Founder, with Team8 and Mamram: a morning of fireside chats with experienced founders about money, from fundraising and secondary deals to exits and what comes after. Networking and coffee from 9:00 at the LeumiTech offices, Ahad Ha'Am 54. Free, registration needs host approval.",
     "topics": ["founders", "money", "fundraising", "secondaries", "exits", "networking", "fireside chats"],
     "audience": "unknown"
+  },
+  {
+    "id": "web3-devs-underground-meetup-2027-01-20",
+    "title": "Monthly Meetup of the Web3 Developers Underground community",
+    "url": "https://luma.com/us0rtp4u",
+    "start": "2027-01-20T18:00:00+02:00",
+    "city": "Tel Aviv",
+    "summary": "Monthly meetup of Web3 Devs Underground at Startup Nation Central, Lilienblum 28: technical talks from people building Web3 tech, then time to meet the community. 18:00 to 21:00; speakers not yet announced. Free, open to everyone, no approval needed. Powered by Masterkey VC.",
+    "topics": ["web3", "developers", "technical talks", "community", "networking"],
+    "audience": [
+      { "claim": "Web3 developers: the host describes itself as Israel's largest technical community for Web3 developers, by builders, for builders, open to everyone", "source": "https://luma.com/us0rtp4u", "checked": "2026-12-22" }
+    ]
   }
 ]
