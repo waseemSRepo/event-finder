@@ -1,0 +1,25 @@
+{
+  "name": "server-not-ui",
+  "why": "Folders are the architecture.",
+  "files": [
+    "src/{server,shared}/**/*.{ts,tsx}"
+  ],
+  "except": [],
+  "selectors": [
+    "ImportDeclaration[source.value=/(^|\\x2F)ui(\\x2F|$)/]",
+    "ExportNamedDeclaration[source.value=/(^|\\x2F)ui(\\x2F|$)/]",
+    "ExportAllDeclaration[source.value=/(^|\\x2F)ui(\\x2F|$)/]",
+    "ImportExpression[source.value=/(^|\\x2F)ui(\\x2F|$)/]"
+  ],
+  "message": "Server and shared code can't import from src/ui/. Move what both sides need to src/shared/.",
+  "bad": {
+    "file": "src/server/bad.ts",
+    "code": "import { a } from '../ui/api.ts'; export const b = a;"
+  },
+  "good": [
+    {
+      "file": "src/server/good.ts",
+      "code": "import { a } from '../shared/types.ts'; export const b = a;"
+    }
+  ]
+}

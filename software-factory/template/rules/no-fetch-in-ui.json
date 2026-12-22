@@ -1,0 +1,24 @@
+{
+  "name": "no-fetch-in-ui",
+  "why": "One place for HTTP means one place for error handling.",
+  "files": [
+    "src/ui/**/*.{ts,tsx}"
+  ],
+  "except": [
+    "src/ui/api.ts"
+  ],
+  "selectors": [
+    "Identifier[name='fetch']"
+  ],
+  "message": "Don't call fetch in UI code. Add a function to src/ui/api.ts and call that instead.",
+  "bad": {
+    "file": "src/ui/Bad.tsx",
+    "code": "void fetch('/api/items');"
+  },
+  "good": [
+    {
+      "file": "src/ui/api.ts",
+      "code": "void fetch('/api/items');"
+    }
+  ]
+}

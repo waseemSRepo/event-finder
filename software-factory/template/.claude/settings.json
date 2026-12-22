@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": ["Edit(/rules/**)", "Edit(/.claude/**)", "Edit(/eslint.config.js)", "Edit(/package.json)"]
+  },
+  "hooks": {
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "\"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/check-before-stop.sh" }] }
+    ]
+  }
+}
