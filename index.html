@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event finder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Event finder</h1>
+    <p class="lead">Tell us your problem. We show only events likely to help, and none if nothing qualifies.</p>
+    <form id="ask">
+      <label for="problem">I can help… / I want to meet…</label>
+      <textarea id="problem" rows="3" placeholder="I'm a freelance developer and I want to meet early-stage founders who need an MVP built."></textarea>
+      <button type="submit">Find events</button>
+    </form>
+    <p id="restated" hidden></p>
+    <section id="results" aria-live="polite"></section>
+  </main>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
