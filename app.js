@@ -15,6 +15,8 @@ function score(problemWords, e) {
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
+const UNKNOWN_TIP = "The event page doesn't say who attends, so we matched on topic only.";
+
 function render(e, hits) {
   const audience =
     e.audience === "unknown"
@@ -22,8 +24,12 @@ function render(e, hits) {
       : `<ul class="audience">${e.audience
           .map((c) => `<li>${esc(c.claim)} (<a href="${esc(c.source)}">source</a>, checked ${esc(c.checked)})</li>`)
           .join("")}</ul>`;
+  const badge =
+    e.audience === "unknown"
+      ? ` <span class="badge-unknown" tabindex="0" title="${UNKNOWN_TIP}" aria-label="Audience unknown: ${UNKNOWN_TIP}">Audience unknown</span>`
+      : "";
   return `<article class="event">
-    <h2><a href="${esc(e.url)}">${esc(e.title)}</a></h2>
+    <h2><a href="${esc(e.url)}">${esc(e.title)}</a>${badge}</h2>
     <p class="meta">${esc(new Date(e.start).toLocaleString())} · ${esc(e.city)}</p>
     <p>${esc(e.summary)}</p>
     ${audience}
