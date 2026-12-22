@@ -1,0 +1,14 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f7f7f5; color: #1d1d1b; }
+main { max-width: 44rem; margin: 0 auto; padding: 2rem 1rem; }
+h1 { margin-bottom: .25rem; }
+.lead { color: #555; margin-top: 0; }
+label { display: block; font-weight: 600; margin: 1rem 0 .25rem; }
+textarea { width: 100%; box-sizing: border-box; font: inherit; padding: .5rem; }
+button { margin-top: .5rem; font: inherit; padding: .5rem 1rem; cursor: pointer; }
+#restated { font-style: italic; color: #444; }
+.event { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+.event h2 { font-size: 1.1rem; margin: 0 0 .25rem; }
+.meta, .why { color: #555; font-size: .9rem; }
+.audience li { font-size: .9rem; }
+.unknown { color: #a15c00; }
+.none { padding: 1rem; background: #fff; border: 1px dashed #bbb; border-radius: 8px; }
