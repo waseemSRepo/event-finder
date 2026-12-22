@@ -1,0 +1,22 @@
+{
+  "name": "no-skipped-tests",
+  "why": "A skipped test looks green and proves nothing.",
+  "files": [
+    "tests/**/*.ts"
+  ],
+  "except": [],
+  "selectors": [
+    "MemberExpression[property.name=/^(skip|only|fixme|todo|fails|fail|skipIf|runIf)$/]"
+  ],
+  "message": "Don't skip or focus tests. Fix the cause of the failure instead.",
+  "bad": {
+    "file": "tests/unit/bad.test.ts",
+    "code": "import { test } from 'vitest'; test.skip('x', () => {});"
+  },
+  "good": [
+    {
+      "file": "tests/unit/good.test.ts",
+      "code": "import { test } from 'vitest'; test('x', () => {});"
+    }
+  ]
+}

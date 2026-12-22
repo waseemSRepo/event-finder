@@ -1,0 +1,25 @@
+{
+  "name": "no-useeffect",
+  "why": "Effects are the easiest React API to misuse.",
+  "files": [
+    "src/ui/**/*.{ts,tsx}"
+  ],
+  "except": [
+    "src/ui/useLoad.ts"
+  ],
+  "selectors": [
+    "Identifier[name='useEffect']",
+    "Identifier[name='useLayoutEffect']"
+  ],
+  "message": "Don't use effects in screens. Load data with src/ui/useLoad.ts; do everything else in event handlers.",
+  "bad": {
+    "file": "src/ui/Bad.tsx",
+    "code": "import { useEffect } from 'react'; export const a = useEffect;"
+  },
+  "good": [
+    {
+      "file": "src/ui/useLoad.ts",
+      "code": "import { useEffect } from 'react'; export const a = useEffect;"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "software-factory",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "setup": "npm --prefix template install && cd template && npx playwright install chromium",
+    "prove": "node factory.mjs prove",
+    "demo": "node factory.mjs demo"
+  }
+}

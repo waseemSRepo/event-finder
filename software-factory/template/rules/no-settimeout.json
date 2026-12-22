@@ -1,0 +1,24 @@
+{
+  "name": "no-settimeout",
+  "why": "Timers hide timing bugs, and agents copy the hack.",
+  "files": [
+    "src/**/*.{ts,tsx}",
+    "tests/**/*.ts"
+  ],
+  "except": [],
+  "selectors": [
+    "Identifier[name='setTimeout']",
+    "CallExpression[callee.property.name='waitForTimeout']"
+  ],
+  "message": "Don't use timers to fix timing. Wait for the event, state or element you need instead.",
+  "bad": {
+    "file": "src/ui/Bad.tsx",
+    "code": "setTimeout(() => {}, 100);"
+  },
+  "good": [
+    {
+      "file": "src/ui/Good.tsx",
+      "code": "export const x = 1;"
+    }
+  ]
+}
