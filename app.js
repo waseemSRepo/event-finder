@@ -52,3 +52,10 @@ document.getElementById("ask").addEventListener("submit", (ev) => {
     : "";
   out.innerHTML = none + misses;
 });
+
+document.querySelectorAll(".example").forEach((b) =>
+  b.addEventListener("click", () => {
+    document.getElementById("problem").value = b.dataset.problem;
+    document.getElementById("ask").requestSubmit();
+  })
+);

@@ -15,9 +15,18 @@
       <textarea id="problem" rows="3" placeholder="I'm a freelance developer and I want to meet early-stage founders who need an MVP built."></textarea>
       <button type="submit">Find events</button>
     </form>
+    <div class="examples">
+      <p>Or try an example:</p>
+      <button type="button" class="example" data-problem="I'm a freelance developer. I want to meet early-stage founders who need an MVP built, at networking events in Tel Aviv.">Freelance developer looking for founders who need an MVP</button>
+      <button type="button" class="example" data-problem="I'm a freelance product designer. I want to meet founders at networking events who need design for their startup.">Designer looking for startup clients</button>
+      <button type="button" class="example" data-problem="I'm a solo founder and I want to meet my first customers and early users for my product.">Founder looking for first customers</button>
+    </div>
     <p id="restated" hidden></p>
     <section id="results" aria-live="polite"></section>
   </main>
+  <footer>
+    <p>Know an event that should be here? <a href="https://github.com/waseemSRepo/event-finder/issues/new?title=Event%3A%20&amp;body=Event%20URL%3A%20%0A%0A%3C%21--%20Paste%20the%20link%20to%20the%20event%20page%20%28e.g.%20lu.ma%2C%20Meetup%2C%20Eventbrite%29.%20--%3E%0A" target="_blank" rel="noopener">Suggest it</a></p>
+  </footer>
   <script src="app.js" type="module"></script>
 </body>
 </html>

@@ -18,3 +18,8 @@ button { margin-top: .5rem; font: inherit; padding: .5rem 1rem; cursor: pointer;
 .near-misses ul { margin: 0; padding-left: 1.25rem; }
 .near-miss { margin: .5rem 0; }
 .near-miss .meta, .near-miss .why { display: block; }
+footer { max-width: 44rem; margin: 0 auto; padding: 1rem 1rem 2rem; color: #555; font-size: .9rem; border-top: 1px solid #ddd; }
+.examples { margin-top: .75rem; }
+.examples p { margin: 0 0 .25rem; color: #555; font-size: .9rem; }
+.example { display: block; margin: .25rem 0; background: none; border: 1px solid #bbb; border-radius: 999px; padding: .35rem .8rem; font-size: .9rem; text-align: left; }
+.example:hover { background: #fff; }
