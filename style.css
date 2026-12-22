@@ -11,6 +11,7 @@ button { margin-top: .5rem; font: inherit; padding: .5rem 1rem; cursor: pointer;
 .meta, .why { color: #555; font-size: .9rem; }
 .audience li { font-size: .9rem; }
 .unknown { color: #a15c00; }
+.badge-unknown { display: inline-block; margin-left: .5rem; padding: .1rem .5rem; border-radius: 999px; background: #fff3d6; border: 1px solid #e0a030; color: #7a4500; font-size: .75rem; font-weight: 600; vertical-align: middle; cursor: help; }
 .none { padding: 1rem; background: #fff; border: 1px dashed #bbb; border-radius: 8px; }
 .near-misses { margin-top: 1.5rem; padding: 1rem; border: 1px solid #e0c9a0; background: #fffaf0; border-radius: 8px; }
 .near-misses h2 { font-size: 1rem; margin: 0 0 .25rem; color: #a15c00; }
