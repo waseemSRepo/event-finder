@@ -1,17 +1,5 @@
-// Keyword matching between the user's problem and each event's topics and audience.
-// An event qualifies only if it scores at or above MIN_SCORE. Otherwise we show none.
-const MIN_SCORE = 2;
-const STOP = new Set("i a an the and or to of for in on with who want meet help can my me am is are at be".split(" "));
-
-const words = (s) =>
-  (s.toLowerCase().match(/[a-z0-9]+/g) ?? []).filter((w) => w.length > 2 && !STOP.has(w));
-
-function score(problemWords, e) {
-  const audienceText = Array.isArray(e.audience) ? e.audience.map((c) => c.claim).join(" ") : "";
-  const hay = new Set(words([e.title, e.summary, ...(e.topics ?? []), audienceText].join(" ")));
-  const hits = [...new Set(problemWords)].filter((w) => hay.has(w));
-  return { hits, score: hits.length };
-}
+// Page wiring. Matching logic lives in match.mjs.
+import { findEvents } from "./match.mjs";
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -31,6 +19,14 @@ function render(e, hits) {
   </article>`;
 }
 
+function renderNearMiss(r) {
+  return `<li class="near-miss">
+    <a href="${esc(r.e.url)}">${esc(r.e.title)}</a>
+    <span class="meta">${esc(new Date(r.e.start).toLocaleString())} · ${esc(r.e.city)}</span>
+    <span class="why">Score ${r.score} · ${esc(r.lacked)}</span>
+  </li>`;
+}
+
 const events = await fetch("data/events.json").then((r) => r.json());
 
 document.getElementById("ask").addEventListener("submit", (ev) => {
@@ -39,19 +35,22 @@ document.getElementById("ask").addEventListener("submit", (ev) => {
   const out = document.getElementById("results");
   const restated = document.getElementById("restated");
   if (!problem) return;
-  const pw = words(problem);
+  const { words, picks, nearMisses } = findEvents(events, problem, Date.now());
   restated.hidden = false;
-  restated.textContent = `Looking for events about: ${[...new Set(pw)].join(", ")}`;
-  const now = Date.now();
-  const picks = events
-    .filter((e) => Date.parse(e.start) >= now)
-    .map((e) => ({ e, ...score(pw, e) }))
-    .filter((r) => r.score >= MIN_SCORE)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 5);
-  out.innerHTML = picks.length
-    ? picks.map((r) => render(r.e, r.hits)).join("")
-    : `<p class="none">No events qualify for this problem right now. That's on purpose: we'd rather show nothing than waste your evening.</p>`;
+  restated.textContent = `Looking for events about: ${words.join(", ")}`;
+  if (picks.length) {
+    out.innerHTML = picks.map((r) => render(r.e, r.hits)).join("");
+    return;
+  }
+  const none = `<p class="none">No events qualify for this problem right now. That's on purpose: we'd rather show nothing than waste your evening.</p>`;
+  const misses = nearMisses.length
+    ? `<section class="near-misses">
+        <h2>Not recommended: closest near misses</h2>
+        <p class="note">These did not reach the score threshold. Shown only to explain why nothing qualified.</p>
+        <ul>${nearMisses.map(renderNearMiss).join("")}</ul>
+      </section>`
+    : "";
+  out.innerHTML = none + misses;
 });
 
 document.querySelectorAll(".example").forEach((b) =>
